@@ -27289,7 +27289,7 @@ async function run() {
                 { data: 'Result', header: true }
             ],
             ['foo.js', 'Pass ✅'],
-            ['bar.js', 'Fail'],
+            ['bar.js', 'Fail ❌'],
             ['test.js', 'Pass ✅']
         ])
             .addLink('My custom link', 'https://writeabout.net')
@@ -27299,6 +27299,13 @@ async function run() {
         // Fail the workflow run if an error occurs
         if (error instanceof Error)
             coreExports.setFailed(error.message);
+        coreExports.error('Something bad happaned', {
+            title: 'Bad Error',
+            file: '.github/workflows/ci.yml',
+            startLine: 59,
+            startColumn: 11,
+            endColumn: 23
+        });
     }
 }
 
